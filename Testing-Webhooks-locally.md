@@ -1,6 +1,6 @@
 Since webhooks need to be served with TLS, testing them is a slight pain. Here are the steps I follow:
 
-Apply this patch with the <ip-address-of-dev> replaced by the IP reachable by the k8s dev server. The `/path/to/dev/certs/` should be replaced by the path where the certificate (`tls.crt`/`tls.key`) generated later is stored.
+Apply this patch with the `<ip-address-of-dev>` replaced by the IP reachable by the k8s dev server. The `/path/to/dev/certs/` should be replaced by the path where the certificate (`tls.crt`/`tls.key`) generated later is stored.
 
 ```diff
 diff --git a/cmd/main.go b/cmd/main.go
