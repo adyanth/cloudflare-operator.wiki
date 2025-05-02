@@ -132,9 +132,9 @@ spec:
 Once these are applied, run the following to get the certs out to the path specified earlier.
 
 ```bash
-kubectl get secrets test-ca-secret -o yaml | yq .data | yq '."tls.crt"' | base64 -d  > ca.crt
-kubectl get secrets webhook-tls -o yaml | yq .data | yq '."tls.crt"' | base64 -d  > tls.crt
-kubectl get secrets webhook-tls -o yaml | yq .data | yq '."tls.key"' | base64 -d  > tls.key
+kubectl get secrets test-ca-secret -o yaml | yq .data | yq '."tls.crt"' | base64 -d  > /path/to/dev/certs/ca.crt
+kubectl get secrets webhook-tls -o yaml | yq .data | yq '."tls.crt"' | base64 -d  > /path/to/dev/certs/tls.crt
+kubectl get secrets webhook-tls -o yaml | yq .data | yq '."tls.key"' | base64 -d  > /path/to/dev/certs/tls.key
 ```
 
 Final step, on the dev host, trust the newly created CA cert `ca.crt`.
