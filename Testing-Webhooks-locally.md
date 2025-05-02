@@ -26,10 +26,10 @@ index cec59e7..52e45dd 100644
  	if err != nil {
  		setupLog.Error(err, "unable to start manager")
 diff --git a/config/crd/patches/webhook_in_clustertunnels.yaml b/config/crd/patches/webhook_in_clustertunnels.yaml
-index 47fb964..39db43c 100644
+index 47fb964..799348f 100644
 --- a/config/crd/patches/webhook_in_clustertunnels.yaml
 +++ b/config/crd/patches/webhook_in_clustertunnels.yaml
-@@ -8,9 +8,10 @@ spec:
+@@ -8,9 +8,6 @@ spec:
      strategy: Webhook
      webhook:
        clientConfig:
@@ -37,18 +37,14 @@ index 47fb964..39db43c 100644
 -          namespace: system
 -          name: webhook-service
 -          path: /convert
-+        url: https://<ip-address-of-dev>:9443/convert
-+        # service:
-+        #   namespace: system
-+        #   name: webhook-service
-+        #   path: /convert
++        url: https://100.120.130.56:9443/convert
        conversionReviewVersions:
        - v1
 diff --git a/config/crd/patches/webhook_in_tunnels.yaml b/config/crd/patches/webhook_in_tunnels.yaml
-index ae3c304..ca9a5a9 100644
+index ae3c304..3171929 100644
 --- a/config/crd/patches/webhook_in_tunnels.yaml
 +++ b/config/crd/patches/webhook_in_tunnels.yaml
-@@ -8,9 +8,10 @@ spec:
+@@ -8,9 +8,6 @@ spec:
      strategy: Webhook
      webhook:
        clientConfig:
@@ -56,11 +52,7 @@ index ae3c304..ca9a5a9 100644
 -          namespace: system
 -          name: webhook-service
 -          path: /convert
-+        url: https://<ip-address-of-dev>:9443/convert
-+        # service:
-+        #   namespace: system
-+        #   name: webhook-service
-+        #   path: /convert
++        url: https://100.120.130.56:9443/convert
        conversionReviewVersions:
        - v1
 ```
